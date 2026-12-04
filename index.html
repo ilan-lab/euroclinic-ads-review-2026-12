@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0c0d10">
+  <title>יורו קליניק — צפייה בסרטונים לאישור</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --bg-soft: #14161c;
+      --card: #1a1d24;
+      --line: rgba(255,255,255,.08);
+      --text: #f4f1ea;
+      --muted: #a8a398;
+      --accent: #8fd6c4;
+      --accent-dim: rgba(143,214,196,.16);
+      --gold: #e4c56a;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Assistant", "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 100% -10%, rgba(143,214,196,.08), transparent 50%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(12,13,16,.88);
+      border-bottom: 1px solid var(--line);
+    }
+    .wrap {
+      width: min(1240px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      padding: 14px 0;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .brand strong {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -.01em;
+    }
+    .brand span {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-weight: 600;
+      font-size: .92rem;
+      text-decoration: none;
+    }
+    nav a:hover {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+      text-decoration: none;
+    }
+    nav a b {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .intro {
+      padding: 28px 0 8px;
+    }
+    .intro h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+    .intro p {
+      margin: 0;
+      max-width: 44rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    section {
+      padding: 28px 0 8px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 16px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    article {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .player {
+      background: #000;
+      aspect-ratio: 9 / 16;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      vertical-align: middle;
+    }
+    .meta {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .meta .row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .num {
+      flex: 0 0 auto;
+      font-weight: 800;
+      color: var(--gold);
+      font-size: .95rem;
+    }
+    h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .cap {
+      margin: 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      color: var(--muted);
+      font-size: .9rem;
+      border-top: 1px solid var(--line);
+      margin-top: 32px;
+    }
+
+    @media (max-width: 560px) {
+      .wrap { width: min(1240px, calc(100% - 20px)); }
+      .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .meta { padding: 10px 10px 12px; }
+      h3 { font-size: .95rem; }
+      nav a { padding: 7px 10px; font-size: .85rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div class="brand">
+        <strong>יורו קליניק</strong>
+        <span>צפייה ב־35 סרטונים לאישור · דצמבר 2026</span>
+      </div>
+      <nav>
+        <a href="#netanya">נתניה הממומן <b>15</b></a>
+        <a href="#tiktok">טיקטוק <b>10</b></a>
+        <a href="#reels">רילס <b>10</b></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <h1>כל הסרטונים במקום אחד</h1>
+      <p>לחצו על הסרטון כדי לנגן אותו כאן בדף. אין צורך להוריד קבצים או להיכנס לגיטהאב. הסרטונים עדיין לא פורסמו.</p>
+    </div>
+
+    <section id="netanya">
+      <div class="section-head">
+        <h2>קמפיין נתניה ממומן</h2>
+        <p>15 סרטונים · 9:16 · טופס לידים</p>
+      </div>
+      <div class="grid">
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="netanya-paid/videos/netanya_v2_new_01_back_hook_9x16.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">1</span><h3>כואב לך הגב?</h3></div><p class="cap">הוק חדש · 17.0 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="netanya-paid/videos/netanya_v2_new_02_neck_hook_9x16.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">2</span><h3>כואב לך הצוואר?</h3></div><p class="cap">הוק חדש · 17.0 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="netanya-paid/videos/netanya_v2_new_03_sciatica_hook_9x16.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">3</span><h3>כאב שיורד מהגב לרגל?</h3></div><p class="cap">הוק חדש · 17.0 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="netanya-paid/videos/netanya_v2_new_04_disc_hook_9x16.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">4</span><h3>פריצת דיסק?</h3></div><p class="cap">הוק חדש · 17.0 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="netanya-paid/videos/netanya_v2_new_05_before_surgery_hook_9x16.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">5</span><h3>מגיע לכם לנסות את זה לפני שאתם הולכים לניתוח</h3></div><p class="cap">הוק חדש · 19.4 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="netanya-paid/videos/netanya_v2_existing_plank_eurocard_9x16.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">6</span><h3>פלאנק מול מתיחת גב ממוחשבת</h3></div><p class="cap">סרטון קיים · 31.4 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="netanya-paid/videos/netanya_v2_existing_stretch_eurocard_9x16.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">7</span><h3>מתיחות ידניות מול מתיחת גב ממוחשבת</h3></div><p class="cap">סרטון קיים · 26.4 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="netanya-paid/videos/netanya_v2_existing_backpain15s_eurocard_9x16.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">8</span><h3>כואב לך הגב? (סרטון קיים, 15 שנ׳)</h3></div><p class="cap">סרטון קיים · 15.9 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="netanya-paid/videos/netanya_v2_existing_testimonial_yaniv_eurocard_9x16.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">9</span><h3>עדות יניב</h3></div><p class="cap">עדות · 27.1 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="netanya-paid/videos/netanya_v2_testimonial_alon_9x16.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">10</span><h3>עדות אלון</h3></div><p class="cap">עדות · 23.6 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="netanya-paid/videos/netanya_v2_testimonial_eliezer_9x16.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">11</span><h3>עדות אליעזר</h3></div><p class="cap">עדות · 21.7 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="netanya-paid/videos/netanya_v2_testimonial_compilation_9x16.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">12</span><h3>אלון, יניב ואליעזר מספרים</h3></div><p class="cap">עדויות מרוכזות · 23.2 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="netanya-paid/videos/netanya_v2_combined_01_spine_biomag_9x16.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">13</span><h3>מתיחת גב ממוחשבת + מגנטותרפיה</h3></div><p class="cap">טיפול משולב · 20.2 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="netanya-paid/videos/netanya_v2_combined_02_back_to_work_9x16.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">14</span><h3>הכל ביחד כדי להחזיר אותך לעבודה ולחיים</h3></div><p class="cap">טיפול משולב · 20.2 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="netanya-paid/videos/netanya_v2_comparison_eurocard_9x16.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">15</span><h3>עדיין מטפלים במיטה הישנה? (בלי שם של מתחרה)</h3></div><p class="cap">השוואה · 22.0 שנ׳</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="tiktok">
+      <div class="section-head">
+        <h2>טיקטוק</h2>
+        <p>10 סרטונים אורגניים · טיפול משולב</p>
+      </div>
+      <div class="grid">
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="organic/tiktok/tt_01_bli_nituach.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">1</span><h3>בלי ניתוח, בלי בלאגן</h3></div><p class="cap">כאבי גב לא חייבים להיגמר בניתוח · 14.2 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="organic/tiktok/tt_02_lifnei_nituach.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">2</span><h3>מגיע לכם לנסות את זה לפני שאתם הולכים לניתוח</h3></div><p class="cap">לפני שמחליטים על ניתוח, מגיע לכם לבדוק את האפשרות הזאת · 13.7 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="organic/tiktok/tt_03_shnei_tipulim.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">3</span><h3>שני טיפולים. מטרה אחת.</h3></div><p class="cap">שני טיפולים, מטרה אחת: לחזור לעבודה ולחיים · 13.2 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="organic/tiktok/tt_04_lehafsik.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">4</span><h3>די לחיות עם כאבי גב</h3></div><p class="cap">טיפול משולב ממוקד ביורו קליניק · 14.2 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="organic/tiktok/tt_05_lachzor_laavoda.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">5</span><h3>רוצים לחזור לעבודה בלי כאבי גב?</h3></div><p class="cap">הצוואר והגב מפריעים לכם לעבוד? · 13.7 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="organic/tiktok/tt_06_memukad.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">6</span><h3>כאבי גב? לטפל בהם בצורה ממוקדת</h3></div><p class="cap">מתיחת גב ממוחשבת + מגנטותרפיה · 13.7 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="organic/tiktok/tt_07_hizdamnut.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">7</span><h3>לפני ניתוח, תנו לזה הזדמנות</h3></div><p class="cap">טיפול משולב, הכל ביחד כדי להחזיר אותך לעבודה ולחיים · 13.2 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="organic/tiktok/tt_08_pov.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">8</span><h3>דמיינו שמצאתם טיפול שמשלב מתיחת גב ומגנטותרפיה</h3></div><p class="cap">זה קורה ביורו קליניק בנתניה · 13.2 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="organic/tiktok/tt_09_lo_tipul_echad.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">9</span><h3>לא עוד טיפול אחד. שילוב שעובד ביחד</h3></div><p class="cap">מתיחת גב ממוחשבת + מגנטותרפיה · 12.6 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="organic/tiktok/tt_10_lachzor_lachaim.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">10</span><h3>הגיע הזמן לחזור לחיים</h3></div><p class="cap">בלי ניתוח, בלי בלאגן. ביורו קליניק, נתניה · 13.2 שנ׳</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="reels">
+      <div class="section-head">
+        <h2>רילס</h2>
+        <p>10 סרטונים אורגניים · אינסטגרם</p>
+      </div>
+      <div class="grid">
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="organic/reels/rl_01_pitaron_achshav.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">1</span><h3>פתרון עכשיו, בלי ניתוח</h3></div><p class="cap">מתיחת גב ממוחשבת בשילוב מגנטותרפיה · 13.7 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="organic/reels/rl_02_harbe_zman.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">2</span><h3>כואב לכם הגב כבר יותר מדי זמן?</h3></div><p class="cap">הכירו את הטיפול המשולב ביורו קליניק בנתניה · 13.6 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="organic/reels/rl_03_hakol_beyachad.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">3</span><h3>הכל ביחד כדי להחזיר אותך לעבודה ולחיים</h3></div><p class="cap">טיפול משולב אחד ביורו קליניק · 13.7 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="organic/reels/rl_04_meshulav_name.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">4</span><h3>מתיחת גב ממוחשבת + מגנטותרפיה</h3></div><p class="cap">הטיפול המשולב לכאבי גב וצוואר · 13.6 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="organic/reels/rl_05_lo_chayavim.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">5</span><h3>לא חייבים לחיות עם הכאב</h3></div><p class="cap">בלי ניתוח, בלי בלאגן · 13.2 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="organic/reels/rl_06_hakiru.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">6</span><h3>הכירו את הטיפול המשולב ביורו קליניק</h3></div><p class="cap">מתיחת גב ממוחשבת ומגנטותרפיה, ביחד · 13.6 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="organic/reels/rl_07_lazuz_bechofshiut.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">7</span><h3>רוצים לחזור לזוז בחופשיות?</h3></div><p class="cap">טיפול משולב ביורו קליניק בנתניה · 12.7 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="organic/reels/rl_08_lifnei_nituach.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">8</span><h3>לפני ניתוח, תנו לזה הזדמנות</h3></div><p class="cap">הכל ביחד כדי להחזיר אותך לעבודה ולחיים · 13.1 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="organic/reels/rl_09_memukad_veyail.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">9</span><h3>לטפל בכאבי הגב בצורה ממוקדת ויעילה</h3></div><p class="cap">מתיחת גב ממוחשבת + מגנטותרפיה · 13.2 שנ׳</p></div>
+        </article>
+        <article>
+          <div class="player"><video controls playsinline preload="metadata" src="organic/reels/rl_10_shnei_tipulim_klinika.mp4"></video></div>
+          <div class="meta"><div class="row"><span class="num">10</span><h3>שני טיפולים משלימים. קליניקה אחת.</h3></div><p class="cap">מתיחת גב ממוחשבת + מגנטותרפיה · 14.7 שנ׳</p></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">דף אישור פנימי ליורו קליניק. הסרטונים לא פורסמו עדיין.</div>
+  </footer>
+
+  <script>
+    const videos = document.querySelectorAll("video");
+    videos.forEach((video) => {
+      video.addEventListener("play", () => {
+        videos.forEach((other) => {
+          if (other !== video && !other.paused) other.pause();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
